@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A low-dimensional perspective on what diffusion denoisers learn at low noise levels."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Low-Dimensional Modeling in Diffusion Models · Linglong Meng" />
+    <meta
+      property="og:description"
+      content="How can low-dimensional models of data help explain what diffusion denoisers learn at low noise levels?"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://hideonb8sh.github.io/low-dimensional-modeling-in-diffusion-models.html"
+    />
+    <title>Low-Dimensional Modeling in Diffusion Models · Linglong Meng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261210-1" />
+  </head>
+  <body class="posts-page" id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="page-shell">
+      <div class="main-column">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="index.html#about">About</a>
+          <a href="publications.html">Publications</a>
+          <a class="active" href="posts.html">Posts</a>
+        </nav>
+
+        <main id="main-content">
+          <article class="panel project-detail" aria-labelledby="project-title">
+            <p class="project-back">
+              <a href="posts.html#low-dimensional-modeling-in-diffusion-models">← Back to Posts</a>
+            </p>
+            <h1 class="hero-title" id="project-title">
+              Low-Dimensional Modeling in Diffusion Models
+            </h1>
+            <p>
+              A diffusion denoiser operates in the ambient space of the data.
+              If clean samples concentrate near a union of low-dimensional
+              subspaces, denoising involves estimating which subspaces are
+              plausible and where the clean sample lies within them.
+            </p>
+            <p>
+              This gives a way to study a learned denoiser at low noise levels.
+              When a noisy sample is close to one subspace, does the denoiser
+              preserve variation along that subspace while suppressing
+              orthogonal perturbations? How does its behavior change when
+              several subspaces can explain the same observation?
+            </p>
+          </article>
+        </main>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>Linglong Meng</p>
+      <a href="posts.html">Back to Posts</a>
+    </footer>
+  </body>
+</html>
