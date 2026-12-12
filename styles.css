@@ -17,7 +17,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 
 body {
   min-height: 100vh;
@@ -50,10 +50,22 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .skip-link:focus { transform: translateY(0); }
 
 .page-shell, .site-footer { width: min(900px, calc(100% - 40px)); margin: 0 auto; }
-.page-shell { padding: 24px 0 36px; }
-.main-column, main { min-width: 0; }
+.page-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 245px;
+  grid-template-areas:
+    "navigation navigation"
+    "content profile";
+  align-items: start;
+  column-gap: 28px;
+  padding: 24px 0 36px;
+}
+
+.main-column { grid-area: content; min-width: 0; }
+.profile-column { grid-area: profile; }
 
 .site-nav {
+  grid-area: navigation;
   display: flex;
   justify-content: flex-start;
   gap: 22px;
@@ -95,20 +107,7 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .institution-link, .lab-link { color: var(--blue); }
 .lab-name { color: var(--text); }
 
-/* Home */
-.home-page .page-shell {
-  width: min(900px, calc(100% - 40px));
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 245px;
-  grid-template-rows: auto auto;
-  gap: 0 28px;
-}
-
-.home-page .site-footer { width: min(900px, calc(100% - 40px)); }
-.home-page .main-column { display: contents; }
-.home-page .site-nav { grid-column: 1 / -1; grid-row: 1; }
-.home-page main { grid-column: 1; grid-row: 2; }
-.home-page .profile-column { grid-column: 2; grid-row: 2; }
+/* Profile */
 .profile-card { text-align: center; }
 
 .portrait-frame {
@@ -191,11 +190,7 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .research-list .hover-dialog-card::after { top: 10px; }
 .research-list .hover-dialog p { font: inherit; line-height: 1.45; }
 
-/* Secondary pages */
-.posts-page .page-shell, .publications-page .page-shell { width: min(900px, calc(100% - 40px)); }
-.posts-page .profile-column, .publications-page .profile-column { display: none; }
 .publications-page .post-section { margin-top: 0; }
-.publications-page h1.panel-title { font-size: 28px; }
 
 .filter-panel {
   display: flex;
@@ -226,8 +221,7 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .post-card { position: relative; padding: 18px 0; border-top: 1px solid var(--line); }
 .post-card[hidden], .filter-empty[hidden] { display: none; }
 
-.posts-index .hero-title { margin-bottom: 22px; font-size: clamp(30px, 4vw, 34px); }
-.posts-index .post-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.posts-index .post-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 16px; }
 .post-entry { scroll-margin-top: 16px; }
 
 .post-entry-link {
@@ -605,16 +599,20 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--muted); }
 
+@media (min-width: 761px) and (min-height: 450px) {
+  .profile-column { position: sticky; top: 24px; }
+}
+
 @media (max-width: 760px) {
-  .page-shell, .home-page .page-shell, .posts-page .page-shell, .publications-page .page-shell, .site-footer, .home-page .site-footer { width: min(100% - 28px, 620px); }
-  .page-shell { padding-top: 20px; }
+  .page-shell, .site-footer { width: min(100% - 28px, 620px); }
+  .page-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "navigation" "profile" "content";
+    padding-top: 20px;
+  }
   .site-nav { justify-content: flex-start; margin-bottom: 24px; overflow-x: auto; }
-  .home-page .page-shell { display: flex; flex-direction: column; }
-  .home-page .main-column { display: contents; }
-  .home-page .site-nav { order: 1; }
-  .home-page .profile-column { order: 2; width: min(100%, 245px); margin: 0 auto 28px; }
-  .home-page .portrait-frame { width: 190px; }
-  .home-page main { order: 3; }
+  .profile-column { width: min(100%, 245px); margin: 0 auto 28px; }
+  .portrait-frame { width: 190px; }
   .filter-panel { display: block; }
   .filter-controls { justify-content: flex-start; margin-top: 20px; padding-bottom: 4px; }
   .project-feature-card { grid-template-columns: 1fr; grid-template-areas: "title" "copy" "visual"; }
