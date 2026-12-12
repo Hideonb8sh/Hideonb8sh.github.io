@@ -257,7 +257,7 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 2
   max-inline-size: 29ch;
   min-block-size: 2.56em;
   margin: 0;
-  font-size: clamp(19px, 2.1vw, 21px);
+  font-size: clamp(16px, 1.8vw, 18px);
   letter-spacing: -0.015em;
   line-height: 1.28;
   text-wrap: balance;
