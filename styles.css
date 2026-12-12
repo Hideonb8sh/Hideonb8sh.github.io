@@ -281,10 +281,6 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 2
   font-size: 12px;
 }
 
-.post-entry-copy p { margin: 11px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
-.post-entry-copy .paper-status { margin-top: 12px; font-size: 12px; }
-.paper-status strong { color: var(--text); white-space: nowrap; }
-
 @media (max-width: 620px) {
   .posts-index .post-list { grid-template-columns: minmax(0, 1fr); }
   .post-entry-copy { padding: 15px 16px 17px; }
@@ -295,6 +291,8 @@ a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .project-detail > p { max-width: 76ch; line-height: 1.55; }
 .project-back { margin: 0 0 18px; font-size: 13px; }
 .project-paper-title { color: var(--muted); font-style: italic; }
+.project-detail > .paper-status { color: var(--muted); font-size: 13px; }
+.paper-status strong { color: var(--text); white-space: nowrap; }
 .objective-evolution { position: relative; width: min(100%, 620px); margin: 24px 0 2px; --objective-play-state: running; }
 .objective-evolution[data-paused="true"] { --objective-play-state: paused; }
 .objective-evolution > figcaption { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
